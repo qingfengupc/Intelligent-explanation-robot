@@ -16,5 +16,9 @@ Desktop.ini
 *.tmp
 *.bak
 
+# 评估用临时工作目录（仓库快照/解压/队友 findings，勿入库）
+_eval_tmp/
+.cc-safety-net/
+
 # 权限诊断脚本的恢复记录目录
 .acl-recovery/
