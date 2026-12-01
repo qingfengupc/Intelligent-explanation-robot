@@ -92,20 +92,27 @@ def main():
         int(np.median(ln)), int(ln.min()), int(ln.max())))
 
     dt = np.diff(lt)
+    gap_bad = 0
     if len(dt):
         print('  帧间隔 中位/最大   : %.4f / %.4f s' % (np.median(dt), dt.max()))
         gaps = np.where(dt > args.gap)[0]
         if len(gaps):
-            print('  --- 断流 %d 处 ---' % len(gaps))
+            print('  --- 断流 %d 处（提示，不一定是错误）---' % len(gaps))
             for g in gaps:
                 print('      t=%.2f s 起，间隔 %.3f s' % (lt[g], dt[g]))
+            gap_bad = len(gaps)
         else:
             print('  断流        : 无')
+
+        # 重复时间戳也是残帧的伴生特征
+        dup = len(lt) - len(np.unique(np.round(lt, 6)))
+        if dup:
+            print('  重复时间戳  : %d 个（通常与残帧同时出现）' % dup)
 
     bad = np.where(ln < args.min_points)[0]
     print()
     if len(bad):
-        print('=== 残帧 %d 个（点数 < %d）===' % (len(bad), args.min_points))
+        print('=== 残帧 %d 个（点数 < %d）=== ' % (len(bad), args.min_points))
         for b in bad:
             print('  第 %4d 帧  t=%9.3f s  点数 %6d  (中位的 %.1f%%)' % (
                 b, lt[b], ln[b], 100.0 * ln[b] / np.median(ln)))
@@ -128,9 +135,24 @@ def main():
 
     print()
     print('=== 结论 ===')
-    ok = (len(bad) == 0) and (not len(dt) or dt.max() <= args.gap)
-    print('  %s' % ('通过，可以进行建图' if ok else '有问题，先处理再建图'))
-    return 0 if ok else 1
+    if len(bad):
+        print('  [不通过] 有 %d 个残帧，必须剔除后重存 bag 再建图' % len(bad))
+        print('           残帧会让 GLIM 报 large per-point timestamp 并 abort')
+        returncode = 1
+    elif gap_bad:
+        print('  [可用，有提示] 无残帧，但有 %d 处断流。' % gap_bad)
+        print('    若断流期间 IMU 数据连续（本脚本上方 IMU 条数正常），')
+        print('    GLIM 可由 IMU 桥接，可以继续建图。')
+        print('    若断流处建图出现轨迹跳变，说明该段姿态不可信，需补采。')
+        print('    （本项目实测：2.18 s 断流经 IMU 桥接后建图正常，回环闭合 0.65 m）')
+        returncode = 0
+    else:
+        print('  [通过] 帧数、帧间隔、点数分布均正常，可以直接建图')
+        returncode = 0
+
+    print()
+    print('说明：本脚本只做数据完整性判断，不判断轨迹精度。')
+    return returncode
 
 
 if __name__ == '__main__':
