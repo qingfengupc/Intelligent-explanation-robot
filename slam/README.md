@@ -17,7 +17,8 @@ slam/
 ├── docs/
 │   ├── 01-环境.md                 虚拟机、ROS 2、驱动、网络配置（含已踩的坑）
 │   ├── 02-建图流程.md             从开箱到出图的完整操作顺序
-│   └── 03-易错点.md               按"现象→原因→对策"整理的踩坑记录
+│   ├── 03-易错点.md               按"现象→原因→对策"整理的踩坑记录
+│   └── 04-验证记录.md             三个脚本的虚拟机实跑结果与字节级校验
 ├── map/
 │   └── museum_test_v1/            本次实扫地图（约 18×14 m 测试区域）
 │       ├── museum_test_v1.pcd     点云，935,090 点 / 0.05 m 体素 / 10.7 MB
@@ -189,7 +190,12 @@ X / Y 以扫描起点为原点，轴向取首次观测时的航向（**未做主
 | 环境搭建（VM / ROS / 驱动 / 网络） | [docs/01-环境.md](docs/01-环境.md) |
 | 完整操作流程 | [docs/02-建图流程.md](docs/02-建图流程.md) |
 | 易错点（现象→原因→对策） | [docs/03-易错点.md](docs/03-易错点.md) |
+| 脚本验证记录（含 SHA256） | [docs/04-验证记录.md](docs/04-验证记录.md) |
 | 雷达驱动配置模板 | [config/MID360_config.example.json](config/MID360_config.example.json) |
 
 **实测环境**：Ubuntu 22.04.5 / ROS 2 Humble / GLIM 1.2.2 / livox_ros_driver2 1.2.8 /
 Livox SDK2 / VMware Workstation 17.5.1。
+
+**脚本状态**：三个脚本均已在上述环境实跑通过。
+`export_pcd.py` 重新生成的 PCD 与本目录 `map/museum_test_v1/museum_test_v1.pcd`
+**SHA256 完全一致**，即可由 bag 精确复现。详见 [docs/04-验证记录.md](docs/04-验证记录.md)。
