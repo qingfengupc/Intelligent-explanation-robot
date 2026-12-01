@@ -22,3 +22,7 @@ _eval_tmp/
 
 # 权限诊断脚本的恢复记录目录
 .acl-recovery/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]

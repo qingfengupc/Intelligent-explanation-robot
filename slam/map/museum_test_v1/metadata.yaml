@@ -1,0 +1,51 @@
+map_id: museum_test_v1
+version: "1.0"
+source:
+  area: "测试小区域（含走廊与两个侧向空间）"
+  batch: "2026-10-18_01"
+  bag: "scan_20261018_1619_lab"
+  sensor: "Livox MID-360 + 内置 IMU"
+  operator: "B 线"
+created: "2026-10-18"
+frame:
+  coordinate_system: "GLIM map 坐标系，起点为原点"
+  unit: "meter"
+  gravity: "Z 轴向上（实测 Z 轴总跨度 0.2 m，无累积漂移）"
+  origin: "扫描起点，实测平移 [-0.0029, 0.0092, -0.0046]（≈原点）"
+  axis_note: "X/Y 轴朝向未标定，取扫描起始朝向为基准"
+data:
+  format: "GLIM compact binary (points/normals/covs/intensities)"
+  submaps: 7
+  frames: 2576
+  size_mb: 8.2
+  point_density: "平均 20006 点/帧，总 5216 万点"
+processing:
+  config: "config/"
+  pipeline: "glim_rosbag 离线回放建图 + 增量全局优化"
+  key_params:
+    max_num_keyframes: 6
+    submap_downsample_resolution: 0.3
+    submap_voxel_resolution: 0.5
+    acc_scale: 9.80665
+    xfer_format: 0
+  loop_closure:
+    method: "Find overlapping submaps"
+    min_overlap: 0.1
+    pairs_found: 2
+    optimize_delta_mm: 3.4
+  known_issues:
+    - "T_lidar_imu 采用单位阵，未经标定"
+    - "2.19 s 数据缺口（第 177.6 s 处），已剔除 10 个残帧"
+    - "点云为 0.3 m 体素降采样，非原始密度"
+    - "现场未测量实测尺寸，绝对精度未验证"
+quality:
+  reference: "checks/quality.md"
+pcd_export:
+  path: "/home/wang/slam/output/museum_test_v1.pcd"
+  points: 935090
+  fields: "x y z"
+  voxel_m: 0.05
+  z_reference: "0=雷达运动平面, 地面约-1.2, 天花板约+2.2"
+  band: {thre_z_min: -1.0, thre_z_max: 0.6}
+  resolution: 0.05
+  limitation: "无逐点畸变补偿; 绝对精度未验证"
