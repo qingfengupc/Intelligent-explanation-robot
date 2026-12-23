@@ -1,0 +1,59 @@
+[INFO] [launch]: All log files can be found below /home/jetson/.ros/log/2026-11-09-20-06-25-486938-yahboom-67330
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [systemctl-1]: process started with pid [67372]
+[INFO] [systemctl-1]: process has finished cleanly [pid 67372]
+[INFO] [lidar_subscriber-2]: process started with pid [67374]
+[lidar_subscriber-2] [INFO] [1794225991.185297760] [guohua_lidar_subscriber]: {"counts": {"scan": 60, "cloud": 60}, "average_hz": {"scan": 11.89, "cloud": 11.89}, "age_s": {"scan": 0.007, "cloud": 0.006}, "valid_ranges": 870, "nearest_m": 0.15000000596046448}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lidar_subscriber-2]: sending signal 'SIGINT' to process[lidar_subscriber-2]
+[lidar_subscriber-2] {
+[lidar_subscriber-2]   "duration_s": 5.258,
+[lidar_subscriber-2]   "counts": {
+[lidar_subscriber-2]     "scan": 62,
+[lidar_subscriber-2]     "cloud": 62
+[lidar_subscriber-2]   },
+[lidar_subscriber-2]   "average_hz": {
+[lidar_subscriber-2]     "scan": 11.79,
+[lidar_subscriber-2]     "cloud": 11.79
+[lidar_subscriber-2]   },
+[lidar_subscriber-2]   "age_s": {
+[lidar_subscriber-2]     "scan": 0.05,
+[lidar_subscriber-2]     "cloud": 0.049
+[lidar_subscriber-2]   },
+[lidar_subscriber-2]   "samples": {
+[lidar_subscriber-2]     "scan": {
+[lidar_subscriber-2]       "bins": 1667,
+[lidar_subscriber-2]       "valid_ranges": 867,
+[lidar_subscriber-2]       "nearest_m": 0.15000000596046448,
+[lidar_subscriber-2]       "farthest_m": 17.6560001373291,
+[lidar_subscriber-2]       "angle_min": -3.1415927410125732,
+[lidar_subscriber-2]       "angle_max": 3.1415927410125732,
+[lidar_subscriber-2]       "angle_increment": 0.0037691574543714523,
+[lidar_subscriber-2]       "range_min": 0.15000000596046448,
+[lidar_subscriber-2]       "range_max": 25.0,
+[lidar_subscriber-2]       "frame_id": "laser_link",
+[lidar_subscriber-2]       "stamp_sec": 1794225991,
+[lidar_subscriber-2]       "stamp_nanosec": 282739968
+[lidar_subscriber-2]     },
+[lidar_subscriber-2]     "cloud": {
+[lidar_subscriber-2]       "points": 884,
+[lidar_subscriber-2]       "bytes": 28288,
+[lidar_subscriber-2]       "point_step": 32,
+[lidar_subscriber-2]       "row_step": 28288,
+[lidar_subscriber-2]       "height": 1,
+[lidar_subscriber-2]       "width": 884,
+[lidar_subscriber-2]       "fields": [
+[lidar_subscriber-2]         "x",
+[lidar_subscriber-2]         "y",
+[lidar_subscriber-2]         "z",
+[lidar_subscriber-2]         "intensity"
+[lidar_subscriber-2]       ],
+[lidar_subscriber-2]       "layout_valid": true,
+[lidar_subscriber-2]       "frame_id": "laser_link",
+[lidar_subscriber-2]       "stamp_sec": 1794225991,
+[lidar_subscriber-2]       "stamp_nanosec": 282739968
+[lidar_subscriber-2]     }
+[lidar_subscriber-2]   },
+[lidar_subscriber-2]   "ok": true
+[lidar_subscriber-2] }
+[INFO] [lidar_subscriber-2]: process has finished cleanly [pid 67374]

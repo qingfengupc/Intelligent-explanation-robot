@@ -14,11 +14,20 @@ robot/
 ├── docs/
 │   ├── guohua_驱动包分析报告.md        结构与逻辑分析（220 行）
 │   └── guohua_底盘驱动完整性检查.md     底盘驱动专项检查（205 行）
-└── robot_driver_ws/
-    └── src/
-        ├── guohua_msgs/            接口定义（6 msg + 15 srv，ament_cmake）
-        └── guohua_sdk/             实现（ament_python，7 个可执行节点）
+├── robot_driver_ws/
+│   └── src/
+│       ├── guohua_msgs/            接口定义（6 msg + 15 srv，ament_cmake）
+│       └── guohua_sdk/             实现（ament_python，7 个可执行节点）
+└── lslidar_ws/
+    ├── src/
+    │   ├── lslidar_driver/         镭神 M10P 厂商驱动（C++，ament_cmake）
+    │   └── lslidar_msgs/           厂商消息定义
+    ├── app/                        实机启动脚本 + 只读诊断节点
+    └── docs/                       实机验证记录
 ```
+
+`lslidar_ws` 是从实机 `~/lslidar_ws` 拷出的雷达驱动，说明见
+[`lslidar_ws/README.md`](lslidar_ws/README.md)。
 
 构建产物（`build/ install/ log/`）不入库，见根目录 `.gitignore`。
 

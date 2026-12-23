@@ -1,0 +1,50 @@
+{
+  "duration_s": 6.021,
+  "counts": {
+    "scan": 72,
+    "cloud": 71
+  },
+  "average_hz": {
+    "scan": 11.96,
+    "cloud": 11.79
+  },
+  "age_s": {
+    "scan": 0.0,
+    "cloud": 0.083
+  },
+  "samples": {
+    "scan": {
+      "bins": 1667,
+      "valid_ranges": 882,
+      "nearest_m": 0.15000000596046448,
+      "farthest_m": 19.099000930786133,
+      "angle_min": -3.1415927410125732,
+      "angle_max": 3.1415927410125732,
+      "angle_increment": 0.0037691574543714523,
+      "range_min": 0.15000000596046448,
+      "range_max": 25.0,
+      "frame_id": "laser_link",
+      "stamp_sec": 1794223041,
+      "stamp_nanosec": 98895872
+    },
+    "cloud": {
+      "points": 886,
+      "bytes": 28352,
+      "point_step": 32,
+      "row_step": 28352,
+      "height": 1,
+      "width": 886,
+      "fields": [
+        "x",
+        "y",
+        "z",
+        "intensity"
+      ],
+      "layout_valid": true,
+      "frame_id": "laser_link",
+      "stamp_sec": 1794223041,
+      "stamp_nanosec": 15364096
+    }
+  },
+  "ok": true
+}
